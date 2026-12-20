@@ -105,4 +105,4 @@ The database execution function uses a read-only connection and restricts SQL op
 - Response quality depends on the model and available hardware.
 
 
-video: [https://drive.google.com/file/d/1o-CXDHdRMKk3ybmAn-iELtG2rvjIcmei/view?usp=share_link]
+video: [https://drive.google.com/file/d/1VnHS_kXqM3GDcQU2a9Ot1yIAR-7RFnf0/view?usp=sharing]
