@@ -1,84 +1,62 @@
 
-# Local SQL Chatbot using Gemma 3n E2B
+# Local SQL Chatbot using Gemma 3n and LangChain
 
 ## Project Overview
 
-This project is a locally running AI-powered SQL chatbot. It uses Google's Gemma 3n E2B model through Ollama to answer natural-language questions about data stored in a SQLite database.
+A locally running AI-powered SQL chatbot that answers questions about data stored in a SQLite database.
 
-The chatbot converts user questions into SQL queries, executes them against the database, and explains the results in natural language.
+It uses Google's Gemma 3n E2B model through Ollama and LangChain. The model understands user questions, generates SQL SELECT queries when database information is required, and explains database results in natural language.
 
-No paid or cloud AI services are used for inference.
-
-## Hardware
-
-- Device: MacBook
-- Chip: Apple M1
-- Memory: 8 GB unified memory
-- Model: Gemma 3n E2B
-- Runtime: Ollama
-
-The 8 GB memory constraint influenced the choice to use a small local model and a limited context window.
+All AI inference runs locally.
 
 ## Technologies
 
 - Python
+- LangChain
 - Ollama
 - Gemma 3n E2B
 - SQLite
-- Requests
 - JSON
 
 ## Architecture
 
-1. User enters a natural-language question.
-2. Gemma determines whether database information is needed.
-3. If needed, Gemma generates a SQL SELECT query.
-4. Python extracts and validates the query.
-5. SQLite executes the query.
-6. Python sends the database result back to Gemma.
-7. Gemma generates a natural-language response.
+1. User enters a question.
+2. LangChain sends the question to Gemma through Ollama.
+3. Gemma decides whether database information is required.
+4. For database questions, Gemma generates a SQL SELECT query.
+5. Python extracts the query and sends it to the database execution function.
+6. SQLite executes the query and returns the result.
+7. LangChain sends the result back to Gemma.
+8. Gemma generates a natural-language answer.
+
+For general questions, Gemma responds directly without querying the database.
 
 ## Database
 
-The project uses SQLite with two tables.
+The SQLite database contains two tables:
 
-### Customers
-
-| customer_id | name | city |
-|---|---|---|
-| 1 | Aarav | Mumbai |
-| 2 | Priya | Delhi |
-| 3 | Rahul | Bangalore |
-| 4 | Neha | Mumbai |
-| 5 | Riya | Pune |
-
-### Orders
-
-The orders table contains seven sample records with customer IDs, products, amounts, and order dates.
+- Customers: customer ID, name and city.
+- Orders: order ID, customer ID, product, amount and order date.
 
 ## Project Structure
 
-- main.py: Chatbot and conversation logic.
-- database.py: Database creation and SQL execution.
-- sales.db: SQLite database.
-- chat_history.json: Saved conversation history.
-- README.md: Project documentation.
+- `langchain_chatbot.py` – Main chatbot application.
+- `database.py` – Database creation and read-only SQL execution.
+- `README.md` – Project documentation.
 
 ## Setup
 
 ### 1. Install Ollama
 
-Download Ollama from:
+Download Ollama from https://ollama.com
 
-https://ollama.com
-
-### 2. Download Gemma
+### 2. Download the Gemma model
 
 ```bash
 ollama pull gemma3n:e2b
 ```
 
-### 3. Create a Python virtual environment
+### 3. Create and activate a virtual environment
 
 ```bash
 python3 -m venv venv
@@ -88,7 +66,7 @@ source venv/bin/activate
 ### 4. Install dependencies
 
 ```bash
-pip install requests
+pip install langchain langchain-ollama ollama
 ```
 
 ### 5. Create the database
@@ -102,30 +80,26 @@ python database.py
 Make sure Ollama is running, then execute:
 
 ```bash
-python main.py
+python langchain_chatbot.py
 ```
 
 ## Features
 
-- Local LLM inference.
+- Local AI inference using Gemma 3n.
+- LangChain-based model interaction.
 - Natural-language-to-SQL generation.
 - SQLite database integration.
 - Read-only SQL execution.
 - Persistent conversation history.
-- Adjustable model temperature.
-- Adjustable conversation memory depth.
-- Basic SQL error correction and retry.
+- Natural-language responses based on database results.
 
 ## Safety
 
-The application uses a read-only SQLite connection and an SQLite authorizer to block database modification operations.
-
-The application also checks that generated queries begin with SELECT or WITH and rejects multiple statements.
+The database execution function uses a read-only connection and restricts SQL operations to prevent database modifications.
 
 ## Limitations
 
-- Uses a small sample database.
-- SQL generation may occasionally be incorrect.
-- Memory uses a rolling message window rather than automatic summarization.
-- SQL correction is limited to one retry.
-- Model response quality depends on the local model and available hardware.
+- Uses a small sample SQLite database.
+- SQL generation depends on the local language model.
+- The model uses text-based SQL generation rather than native tool calling.
+- Response quality depends on the model and available hardware.

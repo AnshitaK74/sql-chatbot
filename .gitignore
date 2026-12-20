@@ -2,4 +2,6 @@ venv/
 __pycache__/
 *.pyc
 chat_history.json
+chat_history_backup.json
+*_backup.py
 .DS_Store
