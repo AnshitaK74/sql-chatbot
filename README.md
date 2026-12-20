@@ -103,3 +103,6 @@ The database execution function uses a read-only connection and restricts SQL op
 - SQL generation depends on the local language model.
 - The model uses text-based SQL generation rather than native tool calling.
 - Response quality depends on the model and available hardware.
+
+
+video: [https://drive.google.com/file/d/1o-CXDHdRMKk3ybmAn-iELtG2rvjIcmei/view?usp=share_link]
